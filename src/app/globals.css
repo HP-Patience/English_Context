@@ -178,8 +178,183 @@ html {
   animation: learning-feedback-fade 180ms ease-out;
 }
 
-.quick-nav-icon {
-  animation: learning-feedback-fade 150ms ease-out;
+/* 弹射式动作按钮（morphing action FAB）——故事页右下角快捷导航。 */
+.story-fab {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(4.5rem, calc(env(safe-area-inset-bottom) + 4rem));
+  z-index: 40;
+  width: 168px;
+  height: 168px;
+  pointer-events: none;
+  --fab-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fab-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .story-fab {
+    right: max(1.5rem, env(safe-area-inset-right));
+    bottom: max(5rem, calc(env(safe-area-inset-bottom) + 4.5rem));
+  }
+}
+
+.story-fab__main {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(120deg, var(--story-accent), var(--story-accent-line));
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 32px -6px color-mix(in srgb, var(--story-accent) 55%, transparent), 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 220ms var(--fab-soft), transform 220ms var(--fab-soft);
+  z-index: 3;
+}
+
+.story-fab__main:hover {
+  box-shadow: 0 0 44px -4px color-mix(in srgb, var(--story-accent) 70%, transparent), 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+.story-fab__main:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.story-fab__main:focus-visible {
+  outline: 2px solid var(--story-accent);
+  outline-offset: 3px;
+}
+
+.story-fab__plus {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  transition: transform 280ms var(--fab-spring);
+}
+
+.story-fab__plus::before,
+.story-fab__plus::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.story-fab__plus::before {
+  width: 2.5px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+}
+
+.story-fab__plus::after {
+  width: 22px;
+  height: 2.5px;
+  transform: translate(-50%, -50%);
+}
+
+.story-fab--open .story-fab__plus {
+  transform: rotate(135deg);
+}
+
+.story-fab__items {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.story-fab__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: -21px 0 0 -21px;
+  border: 1px solid var(--story-line);
+  border-radius: 50%;
+  background: var(--story-surface);
+  color: var(--story-ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.3);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  transition: transform 280ms var(--fab-spring), opacity 160ms var(--fab-soft), border-color 160ms var(--fab-soft), color 160ms var(--fab-soft);
+  z-index: 2;
+}
+
+.story-fab__item:hover {
+  border-color: var(--story-accent);
+  color: var(--story-accent);
+}
+
+.story-fab__item:focus-visible {
+  outline: 2px solid var(--story-accent);
+  outline-offset: 2px;
+}
+
+.story-fab--open .story-fab__item {
+  opacity: 1;
+}
+
+.story-fab--open .story-fab__item:not(:disabled) {
+  pointer-events: auto;
+}
+
+/* 六个方位按 60° 均分弹射，半径 64px（64·cos30°≈55、64·sin30°=32）。 */
+.story-fab--open .story-fab__item:nth-child(1) {
+  transform: translate(0, -64px) scale(1);
+  transition-delay: 0ms;
+}
+
+.story-fab--open .story-fab__item:nth-child(2) {
+  transform: translate(55px, -32px) scale(1);
+  transition-delay: 45ms;
+}
+
+.story-fab--open .story-fab__item:nth-child(3) {
+  transform: translate(55px, 32px) scale(1);
+  transition-delay: 90ms;
+}
+
+.story-fab--open .story-fab__item:nth-child(4) {
+  transform: translate(0, 64px) scale(1);
+  transition-delay: 135ms;
+}
+
+.story-fab--open .story-fab__item:nth-child(5) {
+  transform: translate(-55px, 32px) scale(1);
+  transition-delay: 180ms;
+}
+
+.story-fab--open .story-fab__item:nth-child(6) {
+  transform: translate(-55px, -32px) scale(1);
+  transition-delay: 225ms;
+}
+
+.story-fab--open .story-fab__item:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-fab__main,
+  .story-fab__plus,
+  .story-fab__item {
+    transition-duration: 0.001ms;
+  }
 }
 
 .story-theme .story-step-panel {
@@ -193,8 +368,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .learn-definition-reveal,
-  .quick-nav-icon {
+  .learn-definition-reveal {
     animation: none;
   }
   .story-theme .story-step-panel {
