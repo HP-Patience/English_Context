@@ -9,6 +9,7 @@ const PUBLIC_AUTH_PATHS = new Set([
   '/login',
   '/api/auth/login',
   '/api/auth/logout',
+  '/api/auth/setup',
 ])
 
 function unauthorizedApiResponse() {
